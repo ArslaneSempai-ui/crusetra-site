@@ -934,6 +934,9 @@ if _titre_readme != f"# {DEPOT_SITE}":
 shutil.copy(MAQ / "apple-touch-icon.png", DOCS / "apple-touch-icon.png")
 shutil.copy(MAQ / "marque" / "favicon.svg", DOCS / "favicon.svg")
 shutil.copy(MAQ / "marque" / "favicon-32.png", DOCS / "favicon-32.png")
+# 29/11: a page without an icon link (the signed routing-sample-report.html, which cannot be edited without breaking its signature)
+# makes the browser ask for /favicon.ico, which was a 404 on every load: the same 32 px icon, as an .ico, at the root
+shutil.copy(MAQ / "marque" / "favicon.ico", DOCS / "favicon.ico")
 publiques = ([n for n in PROD.values() if n != "404.html"]
              + [n for n in SOUS_DOSSIER_EMISES.values()])
 # ── le sitemap porte une DATE, et c'est celle du dépôt ───────────────────────
