@@ -6,7 +6,7 @@ WHAT RUNS WHERE. The matcher is the screening tool's own code, packed as it is b
 (moteur.js) and carried in the page as an inline script. The data (essai-screening/donnees.json, built by
 construire.ts) holds the companies and vessels of the lists whose terms allow republishing, the tool's pinned word
 weights, the two thresholds measured by the tool, and a fixed set of names with the result the tool gave them. At load
-the page hands both to a Web Worker built from its own text (worker-src blob:, assembler.py csp()), which indexes the
+the page hands both to a Web Worker built from its own text (the engine block is type="text/plain": read as text for the worker, never run in the page, so the page's own CSP has nothing to block; 29/11, it was a plain <script> the meta CSP refused on every load) (worker-src blob:, assembler.py csp()), which indexes the
 lists in the background, re-screens the fixed set and reports whether it got the tool's result; then it screens what
 the visitor pastes, one name at a time, so the list of results grows as it runs.
 
@@ -527,7 +527,7 @@ PAGE = f'''<!doctype html><html lang="en">
 {pied_html(outil=OUTILS["screening"], sceau=SCEAU, tests=n_tests(OUTILS["screening"]))}
 
 <script type="application/json" id="donnees">{json.dumps(D, separators=(",", ":"))}</script>
-<script id="moteur">{MOTEUR}</script>
+<script type="text/plain" id="moteur">{MOTEUR}</script>
 <script>{JS}</script>
 '''
 
